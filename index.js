@@ -1,12 +1,6 @@
 const { Client, GatewayIntentBits, ActionRowBuilder, StringSelectMenuBuilder, ButtonBuilder, ButtonStyle, ChannelType, PermissionsBitField, ModalBuilder, TextInputBuilder, TextInputStyle } = require('discord.js');
-const client = new Client({
-    intents: [
-        GatewayIntentBits.Guilds,
-        GatewayIntentBits.GuildMessages,
-        GatewayIntentBits.MessageContent,
-        GatewayIntentBits.GuildMembers,
-        GatewayIntentBits.DirectMessages
-// إضافة خادم Express للحفاظ على البوت (لـ Render)
+
+// ✅ يجب أن يكون جزء Express هنا، خارج إعدادات الـ Client
 const express = require('express');
 const app = express();
 const port = process.env.PORT || 3000;
@@ -18,12 +12,22 @@ app.get('/', (req, res) => {
 app.listen(port, () => {
     console.log(`✨ خادم الحفاظ على البوت شغال على port ${port}`);
 });
-    ]
+
+// ✅ الآن إعدادات الـ Client سليمة
+const client = new Client({
+    intents: [
+        GatewayIntentBits.Guilds,
+        GatewayIntentBits.GuildMessages,
+        GatewayIntentBits.MessageContent,
+        GatewayIntentBits.GuildMembers,
+        GatewayIntentBits.DirectMessages
+    ] // ✅ إغلاق مصفوفة الـ intents بشكل صحيح
 });
 
 // استخدام المتغيرات البيئية
 const TOKEN = process.env.TOKEN;
 const TICKET_IMAGE_URL = process.env.TICKET_IMAGE_URL || 'https://cdn.discordapp.com/attachments/1471109682310680656/1483952351424417933/hYuNpYM.png?ex=69bc75d3&is=69bb2453&hm=13295f5b89a31a269c1b38e44284f880fe4545a39598ea6eb27c5a582efe4651&';
+const TICKET_OPEN_IMAGE = process.env.TICKET_OPEN_IMAGE || 'https://cdn.discordapp.com/attachments/1471109682310680656/1483965016049979442/ABGpQ6K.png?ex=69bc819e&is=69bb301e&hm=b7f9f3c610787f9e7aebcd3aa2a4da455e570eabf1b696a67d67942c72c608fa&';
 
 // صورة افتتاح التذكرة
 const TICKET_OPEN_IMAGE = process.env.TICKET_OPEN_IMAGE || 'https://cdn.discordapp.com/attachments/1471109682310680656/1483965016049979442/ABGpQ6K.png?ex=69bc819e&is=69bb301e&hm=b7f9f3c610787f9e7aebcd3aa2a4da455e570eabf1b696a67d67942c72c608fa&';
